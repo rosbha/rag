@@ -7,6 +7,11 @@ class UserCreate(BaseModel):
     password: str = Field(min_length=8, max_length=128)
     full_name: str | None = Field(default=None, max_length=255)
 
+class UserLogin(BaseModel):
+    email: str = Field(description="Email address or full name / username")
+    password: str = Field(description="Account password")
+
+
 class UserOut(BaseModel):
     model_config = ConfigDict(from_attributes=True)
     id: UUID

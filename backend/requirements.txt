@@ -9,3 +9,5 @@ pyJWT
 pwdlib[argon2]
 pydantic[email]
 python-multipart
+prometheus-client
+prometheus-fastapi-instrumentator
