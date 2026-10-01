@@ -1,0 +1,11 @@
+fastapi
+uvicorn[standard]
+sqlalchemy[asyncio]
+asyncpg
+psycopg2-binary
+pydantic-settings
+alembic
+pyJWT
+pwdlib[argon2]
+pydantic[email]
+python-multipart

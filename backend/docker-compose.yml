@@ -1,0 +1,32 @@
+services:
+  backend:
+    build: .                      # ✅ points to rag/backend/
+    container_name: rag_backend
+    env_file:
+      - .env
+    ports:
+      - "8000:8000"
+    volumes:
+      - .:/app                    # ✅ mounts rag/backend/ → /app
+    depends_on:
+      - postgres
+    security_opt:
+      - apparmor:unconfined
+  
+  postgres:
+    image: postgres:16
+    container_name: rag_postgres
+    environment:
+      POSTGRES_USER: rag_user
+      POSTGRES_PASSWORD: change_me
+      POSTGRES_DB: rag_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    security_opt:
+      - apparmor:unconfined
+
+
+volumes:
+  postgres_data:
